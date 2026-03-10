@@ -4,6 +4,34 @@ An evidence-first Retrieval-Augmented Generation (RAG) system for transforming f
 
 This project uses LangChain + Gemini + ChromaDB and provides a Gradio UI for non-technical users.
 
+## What Is RAG?
+
+RAG means **Retrieval-Augmented Generation**. It combines search + LLM response generation.
+
+### RAG 1: Retrieval
+
+The system first searches your knowledge base (patient reviews in this project) and finds the most relevant pieces of text for the user question.
+
+![RAG 1 - Retrieval](rag1.png)
+
+### RAG 2: Augmentation
+
+Those retrieved text chunks are attached as context to the prompt. This gives the model grounded evidence to reason on, instead of relying only on general memory.
+
+![RAG 2 - Augmentation](rag2.png)
+
+### RAG 3: Generation
+
+The LLM then generates a final answer using that provided context. In this project, answers are structured for hospital operations and include evidence-oriented output.
+
+![RAG 3 - Generation](rag3.png)
+
+Why this matters:
+
+- Reduces hallucination risk
+- Improves domain-specific accuracy
+- Makes responses easier to justify with evidence
+
 ## Why This Project
 
 Hospitals collect large volumes of patient comments, but unstructured feedback is hard to convert into actionable decisions. This project bridges that gap by:
@@ -143,6 +171,16 @@ Generate top issue categories and high-severity counts.
 
 - `Index Management`:
 Verify existing index or build one if not present.
+
+## UI Demonstration
+
+### UI 1
+
+![UI 1 - RAG Q&A and operational interface](ui1.png)
+
+### UI 2
+
+![UI 2 - Additional app view and workflow demonstration](ui2.png)
 
 ## Prompt and Response Contract
 
