@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+chroma_db/
+.gradio/
+.ipynb_checkpoints/

@@ -1,0 +1,69 @@
+Metadata-Version: 2.4
+Name: patient-experience-analytics-rag
+Version: 0.1.0
+Summary: RAG-powered patient experience analytics engine
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+
+# Patient Experience Analytics Engine (RAG)
+
+A practical Python project that transforms patient reviews into evidence-based operational insights using LangChain, Gemini, and Chroma.
+
+## What You Can Do
+
+- Build a persistent vector index from `reviews.csv`
+- Ask hospital-operations questions with citation-focused responses
+- Generate a quick issue snapshot for management
+
+## Project Structure
+
+- `app.py`: Gradio frontend with Q&A, Ops Snapshot, and Index Management tabs
+- `scripts/build_index.py`: CLI utility to build the Chroma index
+- `src/patient_experience_rag/preprocessing.py`: Review chunking + category/severity tagging
+- `src/patient_experience_rag/vector_store.py`: Embeddings + Chroma persistence
+- `src/patient_experience_rag/rag_chain.py`: Retrieval + Gemini answer generation with evidence section
+- `src/patient_experience_rag/insights.py`: Aggregate issue summary for management
+
+## Setup (Windows, PowerShell)
+
+```powershell
+cd "c:\Users\Aditya Rai\OneDrive\Desktop\RAG"
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install --upgrade pip
+pip install -r requirements.txt
+pip install -e .
+copy .env.example .env
+```
+
+Add your API key to `.env`:
+
+```env
+GOOGLE_API_KEY=your_real_key
+GEMINI_MODEL=gemini-2.0-flash
+EMBEDDING_MODEL=models/text-embedding-004
+CHROMA_DIR=./chroma_db
+COLLECTION_NAME=patient_reviews
+TOP_K=6
+```
+
+## Build Index
+
+```powershell
+python scripts/build_index.py --csv reviews.csv
+```
+
+## Run App
+
+```powershell
+python app.py
+```
+
+Open the Gradio local URL printed in terminal.
+
+## Practical Next Upgrades
+
+- Add date/department metadata in the CSV and enable filtered retrieval.
+- Add automated weekly report generation to markdown/PDF.
+- Add eval scripts (precision@k, citation correctness, hallucination checks).
+- Add role-based views for operations lead vs department head.
